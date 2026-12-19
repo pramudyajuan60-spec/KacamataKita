@@ -41,7 +41,7 @@ $floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DES
             </div>
         </div>
         <div class="container pb-3" id="searchBox" style="display:none">
-            <input type="text" class="form-control form-control-lg" id="keyword" placeholder="Search kacamata... contoh: aviator, frame kayu, pink">
+            <input type="text" class="form-control form-control-lg" id="keyword" placeholder="Search kacamata... contoh: Columbia, Converse, QINA, Guy Laroche">
         </div>
     </nav>
 
@@ -170,17 +170,20 @@ $floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DES
             </div>
             <div class="row g-4">
                 <?php $nomorBest = 0; while ($row = $laris->fetch_assoc()) { $nomorBest++; ?>
-                <div class="col-md-6 col-lg-4<?= $nomorBest > 3 ? " best-extra d-none" : "" ?>">
-                    <article class="product-card best-card">
+                <div class="col-6 col-md-4 col-lg-3<?= $nomorBest > 3 ? " best-extra d-none" : "" ?>">
+                    <article class="product-card">
                         <div class="thumb">
                             <img src="img/<?= e($row["gambar"]) ?>" alt="<?= e($row["nama"]) ?>">
+                            <button class="wish-btn" type="button"><i class="bi bi-heart"></i></button>
                         </div>
                         <div class="body">
                             <h3><?= e($row["nama"]) ?></h3>
-                            <span class="price"><?= formatHarga($row["harga"]) ?></span>
+                            <small class="text-secondary"><?= e($row["kategori"]) ?></small>
+                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                <span class="price"><?= formatHarga($row["harga"]) ?></span>
+                                <button class="add-btn btn-add" type="button" data-id="<?= e($row["id"]) ?>" data-nama="<?= e($row["nama"]) ?>" data-harga="<?= e($row["harga"]) ?>" data-gambar="<?= e($row["gambar"]) ?>" data-deskripsi="<?= e($row["deskripsi"]) ?>" data-stok="<?= e($row["stok"]) ?>" data-kategori="<?= e($row["kategori"]) ?>"><i class="bi bi-cart-plus"></i></button>
+                            </div>
                             <div class="stok">Stok: <?= e($row["stok"]) ?></div>
-                            <p class="text-secondary small mt-2"><?= e($row["deskripsi"]) ?></p>
-                            <button class="btn btn-dark btn-sm btn-add" type="button" data-id="<?= e($row["id"]) ?>" data-nama="<?= e($row["nama"]) ?>" data-harga="<?= e($row["harga"]) ?>" data-gambar="<?= e($row["gambar"]) ?>" data-deskripsi="<?= e($row["deskripsi"]) ?>" data-stok="<?= e($row["stok"]) ?>" data-kategori="<?= e($row["kategori"]) ?>"><i class="bi bi-cart-plus"></i> Quick Add</button>
                         </div>
                     </article>
                 </div>
@@ -206,13 +209,13 @@ $floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DES
                                 </div>
                                 <a href="#best" class="btn btn-light fw-bold mt-3">Shop Sale Now</a>
                             </div>
-                            <div class="col-5"><img src="img/colorful-sunglasses.jpg" alt="Flash sale sunglasses"></div>
+                            <div class="col-5"><img src="img/guy-laroche-gl243-black.jpg" alt="Flash sale frame"></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="collection">
-                        <img src="img/frame-beige.jpg" alt="New frame collection">
+                        <img src="img/qina-round-metal-silver.jpg" alt="New frame collection">
                         <div class="inner">
                             <small class="fw-bold">New Collection</small>
                             <h2 class="fw-bold">Frame Collection</h2>
