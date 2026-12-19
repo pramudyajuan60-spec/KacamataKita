@@ -40,6 +40,11 @@ $(document).ready(function () {
         tampilHasil("Search: " + keyword, keyword, "");
     });
 
+    $("#btnViewAllProducts").click(function (e) {
+        e.preventDefault();
+        tampilHasil("All Products", "", "");
+    });
+
     $(".category-card").click(function () {
         var kategori = $(this).data("kategori");
         tampilHasil("Category: " + kategori, "", kategori);

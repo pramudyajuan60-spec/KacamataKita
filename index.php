@@ -3,8 +3,8 @@ include "koneksi.php";
 include "function.php";
 
 $kategori = [
-    ["MAN", "category-man.jpg"],
-    ["WOMAN", "category-fashion.jpg"],
+    ["MAN", "category-man-baru.jpg"],
+    ["WOMAN", "category-woman.jpg"],
     ["SUNGLASSES", "sunglasses.jpg"]
 ];
 
@@ -134,7 +134,7 @@ $floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DES
         <div class="container">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="section-title mb-0">Shop by Categories</h2>
-                <a class="view-all" href="#best">View All Categories <i class="bi bi-arrow-right"></i></a>
+                <a class="view-all" href="#hasilPencarian" id="btnViewAllProducts">View All Products <i class="bi bi-arrow-right"></i></a>
             </div>
             <div class="row g-3">
                 <?php foreach ($kategori as $kat) { ?>
@@ -170,7 +170,7 @@ $floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DES
             </div>
             <div class="row g-4">
                 <?php $nomorBest = 0; while ($row = $laris->fetch_assoc()) { $nomorBest++; ?>
-                <div class="col-6 col-md-4 col-lg-3<?= $nomorBest > 3 ? " best-extra d-none" : "" ?>">
+                <div class="col-6 col-md-4 col-lg-3<?= $nomorBest > 4 ? " best-extra d-none" : "" ?>">
                     <article class="product-card">
                         <div class="thumb">
                             <img src="img/<?= e($row["gambar"]) ?>" alt="<?= e($row["nama"]) ?>">
@@ -241,53 +241,26 @@ $floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DES
 
     <footer class="site-footer" id="contact">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-6 col-md-4 col-lg-2">
-                    <h3>Mencari produk</h3>
-                    <ul>
-                        <li><span class="footer-text">Kacamata</span></li>
-                        <li><span class="footer-text">Kacamata hitam</span></li>
-                        <li><span class="footer-text">Lensa</span></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md-4 col-lg-2">
-                    <h3>Tentang pembelian</h3>
-                    <ul>
-                        <li><span class="footer-text">Garansi konsumen KacamataKita</span></li>
-                        <li><span class="footer-text">Layanan Penggantian Lensa</span></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md-4 col-lg-2">
-                    <h3>Tentang KacamataKita</h3>
-                    <ul>
-                        <li><span class="footer-text">Mencari Toko</span></li>
-                        <li><span class="footer-text">Layanan KacamataKita</span></li>
-                        <li><span class="footer-text">Informasi perusahaan</span></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <h3>Dukungan</h3>
-                    <ul>
-                        <li><span class="footer-text">FAQ</span></li>
-                        <li><span class="footer-text">Lingkungan yang direkomendasikan</span></li>
-                        <li><span class="footer-text">Peta situs</span></li>
-                        <li class="mt-3"><span class="footer-text">Untuk pelanggan baru</span></li>
-                        <li><span class="footer-text">Pendaftaran anggota baru</span></li>
-                    </ul>
-                </div>
-                <div class="col-12 col-md-4 col-lg-3 text-lg-end">
+            <div class="footer-grid">
+                <div>
                     <h3>Hubungi kami</h3>
-                    <p class="footer-phone">1500-809</p>
+                    <p class="footer-contact">
+                        <a class="footer-wa" href="https://wa.me/6285604986134" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i> 0856-0498-6134</a>
+                    </p>
+                    <p class="footer-contact">
+                        <a href="https://instagram.com/kacamatakita._" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i> @kacamatakita._</a>
+                    </p>
+                    <p class="footer-contact">
+                        <a href="tel:+6285604986134" aria-label="Telepon"><i class="bi bi-telephone"></i> 0856-0498-6134</a>
+                    </p>
                 </div>
-            </div>
-            <div class="footer-social">
-                <a class="footer-wa" href="https://wa.me/6285604986134" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <div class="footer-brand">
+                    <p class="footer-logo">Kacamata<span>Kita</span></p>
+                    <p class="footer-tagline">Frame dan sunglasses pilihan untuk gaya dan kenyamanan matamu setiap hari. Temukan model yang paling cocok dengan wajahmu, dari yang klasik sampai yang paling kekinian.</p>
+                    <p class="footer-hours"><i class="bi bi-clock"></i> Senin - Sabtu, 09.00 - 21.00 WIB</p>
+                </div>
             </div>
             <p class="footer-copy">COPYRIGHT (C) KacamataKita. ALL RIGHTS RESERVED.</p>
-            <div class="footer-bottom">
-                <span><span class="footer-text">Kebijakan Privasi</span> &nbsp;|&nbsp; <span class="footer-text">SYARAT DAN KETENTUAN</span></span>
-                <span class="footer-lang"><span class="flag-id"><span></span></span> Indonesia</span>
-            </div>
         </div>
     </footer>
 

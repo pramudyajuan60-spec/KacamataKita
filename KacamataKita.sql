@@ -62,4 +62,8 @@ CREATE TABLE order_items (
     qty INT NOT NULL,
     subtotal DECIMAL(12,2) NOT NULL,
     PRIMARY KEY (id)
-);
+),
+('Solara Aviator Blue Gold', 'SUNGLASSES', 179900, 'solara-aviator-blue-gold.jpg', 'Warna: frame gold, lensa biru | Ukuran frame: 58-14-140 mm | Lebar lensa: 58 mm | Tinggi lensa: 50 mm | Berat: 24 gram | Dimensi: 14,0 x 5,4 x 4,5 cm | Bahan: frame metal gold, nose pad silikon | Lensa: lensa biru UV400 | Negara asal: China', 24, 4.8, 365, 1, '2026-12-19 17:00:00', 'admin'),
+('Solara Aviator Black', 'SUNGLASSES', 169900, 'solara-aviator-black.jpg', 'Warna: hitam, lensa abu gelap | Ukuran frame: 57-16-145 mm | Lebar lensa: 57 mm | Tinggi lensa: 50 mm | Berat: 27 gram | Dimensi: 14,5 x 5,5 x 4,7 cm | Bahan: frame asetat hitam aksen gold | Lensa: lensa gelap UV400 | Negara asal: China', 28, 4.8, 320, 0, '2026-12-19 18:00:00', 'admin'),
+('Solara Cat Eye Polarized Peach', 'SUNGLASSES', 199900, 'solara-cat-eye-polarized-peach.jpg', 'Warna: peach transparan, lensa cokelat | Ukuran frame: 54-18-142 mm | Lebar lensa: 54 mm | Tinggi lensa: 48 mm | Berat: 25 gram | Dimensi: 14,2 x 5,2 x 4,4 cm | Bahan: frame asetat, gagang metal gold | Lensa: lensa cokelat polarized UV400 | Negara asal: China', 20, 4.9, 298, 0, '2026-12-19 19:00:00', 'admin'),
+('Solara Oval White', 'SUNGLASSES', 149900, 'solara-oval-white.jpg', 'Warna: putih tulang, lensa abu gelap | Ukuran frame: 52-20-140 mm | Lebar lensa: 52 mm | Tinggi lensa: 40 mm | Berat: 26 gram | Dimensi: 14,0 x 5,0 x 4,2 cm | Bahan: frame asetat tebal | Lensa: lensa oval UV400 | Negara asal: China', 26, 4.7, 240, 0, '2026-12-19 20:00:00', 'admin');
