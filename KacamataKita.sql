@@ -1,6 +1,6 @@
-DROP DATABASE IF EXISTS novatrend;
-CREATE DATABASE novatrend CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE novatrend;
+DROP DATABASE IF EXISTS kacamatakita;
+CREATE DATABASE kacamatakita CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE kacamatakita;
 
 CREATE TABLE user (
     username VARCHAR(50) NOT NULL,
@@ -41,5 +41,29 @@ INSERT INTO product (nama, kategori, harga, gambar, deskripsi, stok, rating, ter
 ('Flex Sport Bra', 'WOMAN', 299000, 'sportbra.jpg', 'Breathable support for daily training.', 45, 4.6, 140, 0, '2026-12-18 08:05:00', 'admin'),
 ('Ceramic Vase Decor', 'WOMAN', 429000, 'vase.jpg', 'Minimal ceramic vase for a warm corner.', 20, 4.8, 90, 0, '2026-12-18 08:10:00', 'admin'),
 ('Classic Steel Watch', 'MAN', 1499000, 'watch.jpg', 'Timeless steel watch for every outfit.', 15, 4.9, 300, 0, '2026-12-18 08:15:00', 'admin'),
-('Nova Earbuds', 'MAN', 799000, 'earbuds.jpg', 'Clear sound, compact charging case.', 70, 4.7, 390, 1, '2026-12-18 08:20:00', 'admin'),
+('KacamataKita Earbuds', 'MAN', 799000, 'earbuds.jpg', 'Clear sound, compact charging case.', 70, 4.7, 390, 1, '2026-12-18 08:20:00', 'admin'),
 ('Flash Runner Orange', 'MAN', 1199000, 'orange-shoes.jpg', 'Lightweight runner built for speed.', 22, 4.8, 275, 0, '2026-12-18 08:25:00', 'admin');
+
+CREATE TABLE orders (
+    id INT NOT NULL AUTO_INCREMENT,
+    nama VARCHAR(100) NOT NULL,
+    alamat TEXT NOT NULL,
+    no_hp VARCHAR(30) NOT NULL,
+    metode VARCHAR(30) NOT NULL,
+    kartu_last4 VARCHAR(4) NOT NULL DEFAULT '',
+    total DECIMAL(12,2) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'Baru',
+    tanggal DATETIME NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE order_items (
+    id INT NOT NULL AUTO_INCREMENT,
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    nama VARCHAR(150) NOT NULL,
+    harga DECIMAL(12,2) NOT NULL,
+    qty INT NOT NULL,
+    subtotal DECIMAL(12,2) NOT NULL,
+    PRIMARY KEY (id)
+);

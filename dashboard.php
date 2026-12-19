@@ -6,7 +6,7 @@ $totalTerjual = $conn->query("SELECT COALESCE(SUM(terjual),0) AS total FROM prod
 $terbaru = $conn->query("SELECT * FROM product ORDER BY tanggal DESC, id DESC LIMIT 5");
 ?>
 <h1 class="fs-3 fw-bold">Selamat datang, <?= e($admin["nama"]) ?></h1>
-<p class="text-secondary">Dashboard admin KacamataKita. Data di bawah ini dibaca langsung dari database novatrend.</p>
+<p class="text-secondary">Dashboard admin KacamataKita. Data di bawah ini dibaca langsung dari database kacamatakita.</p>
 <div class="row g-3 mb-4">
     <div class="col-6 col-lg-3"><div class="stat-card"><div class="num"><?= e($totalProduk) ?></div><div class="label"><i class="bi bi-box-seam"></i> Total Product</div></div></div>
     <div class="col-6 col-lg-3"><div class="stat-card"><div class="num"><?= e($totalKategori) ?></div><div class="label"><i class="bi bi-grid"></i> Kategori</div></div></div>

@@ -80,7 +80,7 @@ $kategoriPilihan = ["MAN", "WOMAN", "SUNGLASSES"];
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <div>
         <h1 class="fs-3 fw-bold mb-0">Product</h1>
-        <p class="text-secondary mb-0">Kelola data product dari database novatrend.</p>
+        <p class="text-secondary mb-0">Kelola data product dari database kacamatakita.</p>
     </div>
     <a class="btn btn-orange" href="admin.php?page=product&aksi=tambah"><i class="bi bi-plus-lg"></i> Tambah Product</a>
 </div>

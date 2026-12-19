@@ -3,12 +3,14 @@ KacamataKita - Project Pemrograman Berbasis Web
 
 CARA MENJALANKAN DI XAMPP
 1. Start Apache dan MySQL di XAMPP Control Panel.
-2. Extract folder novatrend ke C:\xampp\htdocs\novatrend
-3. Buka localhost/phpmyadmin, klik Import, pilih file novatrend.sql, klik Go.
-   Database novatrend + tabel user dan product + 12 product contoh otomatis dibuat.
-   Import cukup sekali. Import ulang akan menambah product contoh lagi.
-4. Buka localhost/novatrend di browser.
-5. Login admin: klik ikon orang di navbar, atau buka localhost/novatrend/login.php
+2. Extract folder KacamataKita ke C:\xampp\htdocs\KacamataKita
+3. Buka localhost/phpmyadmin, klik Import, pilih file KacamataKita.sql, klik Go.
+   Database kacamatakita + tabel user, product, orders, dan order_items
+   + 12 product contoh otomatis dibuat.
+   Import cukup sekali. Hati-hati: import ulang akan menghapus database
+   kacamatakita dan membuat ulang dari awal, jadi data yang sudah diubah hilang.
+4. Buka localhost/KacamataKita di browser.
+5. Login admin: klik ikon orang di navbar, atau buka localhost/KacamataKita/login.php
    Username: admin
    Password: admin123
 
@@ -16,6 +18,7 @@ FITUR ADMIN
 - Dashboard: total product, kategori, stok, terjual, product terbaru.
 - Product: Tambah, Edit, Hapus product + upload gambar.
   Search dan pagination jalan tanpa reload halaman (jQuery AJAX).
+- Notifikasi Pemesanan: lihat pesanan masuk dan ubah statusnya.
 - Edit Profil: ganti nama, email, foto profil, dan password.
 - Logout.
 
@@ -25,6 +28,7 @@ FITUR TOKO
   halaman depan langsung berubah.
 - Search product dan klik kategori tanpa reload (jQuery AJAX).
 - Tombol Dark/Light, jam digital, keranjang, wishlist.
+- Checkout COD/Credit Card, pesanan otomatis masuk ke admin.
 
 PETA MATERI
 1  Pengenalan web      : client-server, HTTP, localhost XAMPP

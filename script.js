@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    if (localStorage.getItem("novatrend-theme") === "dark") {
+    if (localStorage.getItem("kacamatakita-theme") === "dark") {
         $("body").addClass("dark");
         $("#btnTheme i").attr("class", "bi bi-sun");
     }
@@ -7,7 +7,7 @@ $(document).ready(function () {
     $("#btnTheme").click(function () {
         $("body").toggleClass("dark");
         var gelap = $("body").hasClass("dark");
-        localStorage.setItem("novatrend-theme", gelap ? "dark" : "light");
+        localStorage.setItem("kacamatakita-theme", gelap ? "dark" : "light");
         $("#btnTheme i").attr("class", gelap ? "bi bi-sun" : "bi bi-moon");
     });
 
@@ -66,10 +66,10 @@ $(document).ready(function () {
     jamDigital();
     setInterval(jamDigital, 1000);
 
-    var target = localStorage.getItem("novatrend-flash");
+    var target = localStorage.getItem("kacamatakita-flash");
     if (!target || target < Date.now()) {
         target = Date.now() + (2 * 24 * 60 * 60 + 15 * 60 * 60 + 45 * 60) * 1000;
-        localStorage.setItem("novatrend-flash", target);
+        localStorage.setItem("kacamatakita-flash", target);
     }
     function countdown() {
         var sisa = Math.max(0, target - Date.now());
