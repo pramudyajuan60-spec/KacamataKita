@@ -31,39 +31,15 @@ INSERT INTO user (username, password, nama, email, foto) VALUES
 ('admin', '0192023a7bbd73250516f069df18b500', 'Admin KacamataKita', 'admin@kacamatakita.local', 'avatar.jpg');
 
 INSERT INTO product (nama, kategori, harga, gambar, deskripsi, stok, rating, terjual, best_seller, tanggal, username) VALUES
-('Essential Hoodie', 'MAN', 299000, 'hoodie.jpg', 'Premium quality hoodie perfect for everyday wear.', 40, 4.8, 320, 0, '2026-12-19 08:00:00', 'admin'),
-('Air Max 270', 'MAN', 1299000, 'sneakers.jpg', 'Iconic comfort meets modern style.', 25, 4.9, 512, 1, '2026-12-19 08:05:00', 'admin'),
-('Wireless Headphone', 'MAN', 399000, 'headphone.jpg', 'Industry-leading noise cancellation.', 60, 4.7, 430, 1, '2026-12-19 08:10:00', 'admin'),
-('Smart Watch Series 9', 'MAN', 1999000, 'smartwatch.jpg', 'Track your health and stay connected.', 18, 4.8, 210, 0, '2026-12-19 08:15:00', 'admin'),
-('Stainless Steel Bottle', 'WOMAN', 149000, 'bottle.jpg', 'Keeps your drink cold all day long.', 80, 4.6, 150, 0, '2026-12-19 08:20:00', 'admin'),
-('Aviator Sunglasses', 'SUNGLASSES', 899000, 'sunglasses.jpg', 'Classic aviator style with UV protection.', 35, 4.7, 180, 0, '2026-12-19 08:25:00', 'admin'),
-('Glow Serum', 'WOMAN', 349000, 'serum.jpg', 'Lightweight serum for a healthy glow.', 50, 4.9, 260, 0, '2026-12-18 08:00:00', 'admin'),
-('Flex Sport Bra', 'WOMAN', 299000, 'sportbra.jpg', 'Breathable support for daily training.', 45, 4.6, 140, 0, '2026-12-18 08:05:00', 'admin'),
-('Ceramic Vase Decor', 'WOMAN', 429000, 'vase.jpg', 'Minimal ceramic vase for a warm corner.', 20, 4.8, 90, 0, '2026-12-18 08:10:00', 'admin'),
-('Classic Steel Watch', 'MAN', 1499000, 'watch.jpg', 'Timeless steel watch for every outfit.', 15, 4.9, 300, 0, '2026-12-18 08:15:00', 'admin'),
-('KacamataKita Earbuds', 'MAN', 799000, 'earbuds.jpg', 'Clear sound, compact charging case.', 70, 4.7, 390, 1, '2026-12-18 08:20:00', 'admin'),
-('Flash Runner Orange', 'MAN', 1199000, 'orange-shoes.jpg', 'Lightweight runner built for speed.', 22, 4.8, 275, 0, '2026-12-18 08:25:00', 'admin');
-
-CREATE TABLE orders (
-    id INT NOT NULL AUTO_INCREMENT,
-    nama VARCHAR(100) NOT NULL,
-    alamat TEXT NOT NULL,
-    no_hp VARCHAR(30) NOT NULL,
-    metode VARCHAR(30) NOT NULL,
-    kartu_last4 VARCHAR(4) NOT NULL DEFAULT '',
-    total DECIMAL(12,2) NOT NULL,
-    status VARCHAR(30) NOT NULL DEFAULT 'Baru',
-    tanggal DATETIME NOT NULL,
-    PRIMARY KEY (id)
-);
-
-CREATE TABLE order_items (
-    id INT NOT NULL AUTO_INCREMENT,
-    order_id INT NOT NULL,
-    product_id INT NOT NULL,
-    nama VARCHAR(150) NOT NULL,
-    harga DECIMAL(12,2) NOT NULL,
-    qty INT NOT NULL,
-    subtotal DECIMAL(12,2) NOT NULL,
-    PRIMARY KEY (id)
-);
+('Wooden Round Frame', 'MAN', 399000, 'frame-kayu.jpg', 'Frame bulat motif kayu, ringan dan nyaman untuk pemakaian harian.', 40, 4.8, 430, 1, '2026-12-19 08:00:00', 'admin'),
+('Aviator Steel Frame', 'MAN', 449000, 'aviator-steel.jpg', 'Frame aviator metal tipis dengan tampilan klasik dan elegan.', 25, 4.9, 340, 0, '2026-12-19 08:05:00', 'admin'),
+('Black Metal Frame', 'MAN', 379000, 'black-metal.jpg', 'Frame metal hitam minimalis, cocok untuk kerja dan acara formal.', 35, 4.7, 260, 0, '2026-12-19 08:10:00', 'admin'),
+('Trio Frame Collection', 'MAN', 549000, 'trio-frame.jpg', 'Koleksi tiga frame pilihan untuk berganti gaya setiap hari.', 18, 4.8, 180, 0, '2026-12-19 08:15:00', 'admin'),
+('Pink Square Frame', 'WOMAN', 329000, 'pink-square.jpg', 'Frame kotak pink lembut dengan lensa berwarna, manis dan playful.', 50, 4.9, 390, 1, '2026-12-19 08:20:00', 'admin'),
+('Rose Gold Round Frame', 'WOMAN', 359000, 'rose-gold-round.jpg', 'Frame bulat rose gold dengan lensa pink, feminin dan ringan.', 45, 4.8, 310, 0, '2026-12-19 08:25:00', 'admin'),
+('Gold Square Frame', 'WOMAN', 389000, 'gold-square.jpg', 'Frame kotak gold tipis, bersih dan elegan untuk semua outfit.', 30, 4.7, 220, 0, '2026-12-18 08:00:00', 'admin'),
+('Clear Tortoise Frame', 'WOMAN', 419000, 'clear-tortoise.jpg', 'Frame transparan motif tortoise, premium dan tidak pasaran.', 20, 4.9, 200, 0, '2026-12-18 08:05:00', 'admin'),
+('Aviator Sunglasses', 'SUNGLASSES', 499000, 'sunglasses.jpg', 'Sunglasses aviator klasik dengan perlindungan UV untuk siang hari.', 35, 4.9, 512, 1, '2026-12-18 08:10:00', 'admin'),
+('Colorful Sunglasses', 'SUNGLASSES', 459000, 'colorful-sunglasses.jpg', 'Sunglasses warna-warni untuk gaya santai dan liburan.', 60, 4.8, 360, 1, '2026-12-18 08:15:00', 'admin'),
+('Beige Frame Collection', 'SUNGLASSES', 529000, 'frame-beige.jpg', 'Koleksi frame beige dan hitam, netral untuk semua warna kulit.', 22, 4.7, 170, 0, '2026-12-18 08:20:00', 'admin'),
+('Mint Minimal Frame', 'SUNGLASSES', 319000, 'mint-frame.jpg', 'Frame minimalis segar untuk tampilan bersih sehari-hari.', 55, 4.6, 150, 0, '2026-12-18 08:25:00', 'admin');

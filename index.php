@@ -9,13 +9,14 @@ $kategori = [
 ];
 
 $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terjual DESC, id DESC");
+$floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DESC LIMIT 4")->fetch_all(MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KacamataKita - Discover Products You'll Love</title>
+    <title>KacamataKita - Frame &amp; Sunglasses</title>
     <link rel="icon" href="img/avatar.jpg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -40,7 +41,7 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
             </div>
         </div>
         <div class="container pb-3" id="searchBox" style="display:none">
-            <input type="text" class="form-control form-control-lg" id="keyword" placeholder="Search products... contoh: hoodie, watch, headphone">
+            <input type="text" class="form-control form-control-lg" id="keyword" placeholder="Search kacamata... contoh: aviator, frame kayu, pink">
         </div>
     </nav>
 
@@ -49,8 +50,8 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <p class="eyebrow">TRENDING NOW</p>
-                    <h1>Discover Products<br>You'll Love</h1>
-                    <p class="lead mt-3">Shop the latest trending products curated for modern lifestyles.</p>
+                    <h1>Discover Glasses<br>You'll Love</h1>
+                    <p class="lead mt-3">Frame dan sunglasses pilihan untuk gaya dan kenyamanan matamu setiap hari.</p>
                     <div class="d-flex gap-2 mt-4 flex-wrap">
                         <a href="#best" class="btn btn-orange btn-lg px-4">Shop Now <i class="bi bi-arrow-right"></i></a>
                         <a href="#categories" class="btn btn-outline-ink btn-lg px-4">Explore Collection</a>
@@ -60,10 +61,9 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
                 <div class="col-lg-6">
                     <div class="hero-visual">
                         <img src="img/hero.png" alt="KacamataKita fashion model">
-                        <div class="float-card float-1"><img src="img/sneakers.jpg" alt="Air Max 270"><strong>Air Max 270</strong>Rp130</div>
-                        <div class="float-card float-2"><img src="img/smartwatch.jpg" alt="Smart Watch"><strong>Smart Watch</strong>Rp100</div>
-                        <div class="float-card float-3"><img src="img/headphone.jpg" alt="Wireless Headphone"><strong>Wireless Headphone</strong>Rp40</div>
-                        <div class="float-card float-4"><img src="img/bottle.jpg" alt="Water Bottle"><strong>Water Bottle</strong>Rp25</div>
+                        <?php foreach ($floatProduk as $i => $fp) { ?>
+                        <div class="float-card float-<?= $i + 1 ?>"><img src="img/<?= e($fp["gambar"]) ?>" alt="<?= e($fp["nama"]) ?>"><strong><?= e($fp["nama"]) ?></strong><?= formatHarga($fp["harga"]) ?></div>
+                        <?php } ?>
                     </div>
                 </div>
             </div>
@@ -73,7 +73,7 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
     <section class="feature-strip py-4">
         <div class="container">
             <div class="row g-4 text-center text-md-start">
-                <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-truck"></i></span><div><strong>Free Shipping</strong><small>On orders over Rp50</small></div></div>
+                <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-truck"></i></span><div><strong>Free Shipping</strong><small>On orders over Rp500.000</small></div></div>
                 <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-shield-lock"></i></span><div><strong>Secure Payments</strong><small>100% secure checkout</small></div></div>
                 <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-arrow-counterclockwise"></i></span><div><strong>Easy Returns</strong><small>30-day return policy</small></div></div>
                 <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-headset"></i></span><div><strong>24/7 Support</strong><small>Always here to help</small></div></div>
@@ -94,8 +94,8 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
                         <img src="img/photo1.png" class="d-block w-100" alt="New Collection">
                         <div class="carousel-caption">
                             <p class="eyebrow mb-1">NEW COLLECTION</p>
-                            <h2>Summer Styles Are Here</h2>
-                            <p>Fresh looks for man and woman, ready to wear.</p>
+                            <h2>Koleksi Frame Terbaru</h2>
+                            <p>Frame untuk pria dan wanita, siap menemani harimu.</p>
                             <a href="#best" class="btn btn-orange">Shop Now</a>
                         </div>
                     </div>
@@ -206,17 +206,17 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
                                 </div>
                                 <a href="#best" class="btn btn-light fw-bold mt-3">Shop Sale Now</a>
                             </div>
-                            <div class="col-5"><img src="img/orange-shoes.jpg" alt="Flash sale shoes"></div>
+                            <div class="col-5"><img src="img/colorful-sunglasses.jpg" alt="Flash sale sunglasses"></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="collection">
-                        <img src="img/category-fashion.jpg" alt="New collection">
+                        <img src="img/frame-beige.jpg" alt="New frame collection">
                         <div class="inner">
                             <small class="fw-bold">New Collection</small>
-                            <h2 class="fw-bold">Summer 2025</h2>
-                            <p>Discover the latest trends and fresh styles.</p>
+                            <h2 class="fw-bold">Frame Collection</h2>
+                            <p>Temukan frame terbaru yang cocok dengan wajahmu.</p>
                             <a href="#categories" class="btn btn-light fw-bold">Shop Collection</a>
                         </div>
                     </div>
