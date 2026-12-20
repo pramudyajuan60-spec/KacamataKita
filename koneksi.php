@@ -2,7 +2,7 @@
 $servername = "localhost";
 $username = "root";
 $password = "";
-$database = "novatrend";
+$database = "kacamatakita";
 
 $conn = new mysqli($servername, $username, $password, $database);
 

@@ -3,23 +3,24 @@ include "koneksi.php";
 include "function.php";
 
 $kategori = [
-    ["MAN", "category-man.jpg"],
-    ["WOMAN", "category-fashion.jpg"],
+    ["MAN", "category-man-baru.jpg"],
+    ["WOMAN", "category-woman.jpg"],
     ["SUNGLASSES", "sunglasses.jpg"]
 ];
 
 $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terjual DESC, id DESC");
+$floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DESC LIMIT 4")->fetch_all(MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KacamataKita - Discover Products You'll Love</title>
+    <title>KacamataKita - Frame &amp; Sunglasses</title>
     <link rel="icon" href="img/avatar.jpg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style.css?v=nobadge1">
+    <link rel="stylesheet" href="style.css?v=brand1">
 </head>
 <body>
 
@@ -40,7 +41,7 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
             </div>
         </div>
         <div class="container pb-3" id="searchBox" style="display:none">
-            <input type="text" class="form-control form-control-lg" id="keyword" placeholder="Search products... contoh: hoodie, watch, headphone">
+            <input type="text" class="form-control form-control-lg" id="keyword" placeholder="Search kacamata... contoh: Columbia, Converse, QINA, Guy Laroche">
         </div>
     </nav>
 
@@ -49,8 +50,8 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <p class="eyebrow">TRENDING NOW</p>
-                    <h1>Discover Products<br>You'll Love</h1>
-                    <p class="lead mt-3">Shop the latest trending products curated for modern lifestyles.</p>
+                    <h1>Discover Glasses<br>You'll Love</h1>
+                    <p class="lead mt-3">Frame dan sunglasses pilihan untuk gaya dan kenyamanan matamu setiap hari.</p>
                     <div class="d-flex gap-2 mt-4 flex-wrap">
                         <a href="#best" class="btn btn-orange btn-lg px-4">Shop Now <i class="bi bi-arrow-right"></i></a>
                         <a href="#categories" class="btn btn-outline-ink btn-lg px-4">Explore Collection</a>
@@ -60,10 +61,9 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
                 <div class="col-lg-6">
                     <div class="hero-visual">
                         <img src="img/hero.png" alt="KacamataKita fashion model">
-                        <div class="float-card float-1"><img src="img/sneakers.jpg" alt="Air Max 270"><strong>Air Max 270</strong>Rp130</div>
-                        <div class="float-card float-2"><img src="img/smartwatch.jpg" alt="Smart Watch"><strong>Smart Watch</strong>Rp100</div>
-                        <div class="float-card float-3"><img src="img/headphone.jpg" alt="Wireless Headphone"><strong>Wireless Headphone</strong>Rp40</div>
-                        <div class="float-card float-4"><img src="img/bottle.jpg" alt="Water Bottle"><strong>Water Bottle</strong>Rp25</div>
+                        <?php foreach ($floatProduk as $i => $fp) { ?>
+                        <div class="float-card float-<?= $i + 1 ?>"><img src="img/<?= e($fp["gambar"]) ?>" alt="<?= e($fp["nama"]) ?>"><strong><?= e($fp["nama"]) ?></strong><?= formatHarga($fp["harga"]) ?></div>
+                        <?php } ?>
                     </div>
                 </div>
             </div>
@@ -73,7 +73,7 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
     <section class="feature-strip py-4">
         <div class="container">
             <div class="row g-4 text-center text-md-start">
-                <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-truck"></i></span><div><strong>Free Shipping</strong><small>On orders over Rp50</small></div></div>
+                <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-truck"></i></span><div><strong>Free Shipping</strong><small>On orders over Rp500.000</small></div></div>
                 <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-shield-lock"></i></span><div><strong>Secure Payments</strong><small>100% secure checkout</small></div></div>
                 <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-arrow-counterclockwise"></i></span><div><strong>Easy Returns</strong><small>30-day return policy</small></div></div>
                 <div class="col-6 col-md-3 d-flex gap-3 justify-content-center"><span class="icon"><i class="bi bi-headset"></i></span><div><strong>24/7 Support</strong><small>Always here to help</small></div></div>
@@ -94,8 +94,8 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
                         <img src="img/photo1.png" class="d-block w-100" alt="New Collection">
                         <div class="carousel-caption">
                             <p class="eyebrow mb-1">NEW COLLECTION</p>
-                            <h2>Summer Styles Are Here</h2>
-                            <p>Fresh looks for man and woman, ready to wear.</p>
+                            <h2>Koleksi Frame Terbaru</h2>
+                            <p>Frame untuk pria dan wanita, siap menemani harimu.</p>
                             <a href="#best" class="btn btn-orange">Shop Now</a>
                         </div>
                     </div>
@@ -134,7 +134,7 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
         <div class="container">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="section-title mb-0">Shop by Categories</h2>
-                <a class="view-all" href="#best">View All Categories <i class="bi bi-arrow-right"></i></a>
+                <a class="view-all" href="#hasilPencarian" id="btnViewAllProducts">View All Products <i class="bi bi-arrow-right"></i></a>
             </div>
             <div class="row g-3">
                 <?php foreach ($kategori as $kat) { ?>
@@ -170,17 +170,20 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
             </div>
             <div class="row g-4">
                 <?php $nomorBest = 0; while ($row = $laris->fetch_assoc()) { $nomorBest++; ?>
-                <div class="col-md-6 col-lg-4<?= $nomorBest > 3 ? " best-extra d-none" : "" ?>">
-                    <article class="product-card best-card">
+                <div class="col-6 col-md-4 col-lg-3<?= $nomorBest > 4 ? " best-extra d-none" : "" ?>">
+                    <article class="product-card">
                         <div class="thumb">
                             <img src="img/<?= e($row["gambar"]) ?>" alt="<?= e($row["nama"]) ?>">
+                            <button class="wish-btn" type="button"><i class="bi bi-heart"></i></button>
                         </div>
                         <div class="body">
                             <h3><?= e($row["nama"]) ?></h3>
-                            <span class="price"><?= formatHarga($row["harga"]) ?></span>
+                            <small class="text-secondary"><?= e($row["kategori"]) ?></small>
+                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                <span class="price"><?= formatHarga($row["harga"]) ?></span>
+                                <button class="add-btn btn-add" type="button" data-id="<?= e($row["id"]) ?>" data-nama="<?= e($row["nama"]) ?>" data-harga="<?= e($row["harga"]) ?>" data-gambar="<?= e($row["gambar"]) ?>" data-deskripsi="<?= e($row["deskripsi"]) ?>" data-stok="<?= e($row["stok"]) ?>" data-kategori="<?= e($row["kategori"]) ?>"><i class="bi bi-cart-plus"></i></button>
+                            </div>
                             <div class="stok">Stok: <?= e($row["stok"]) ?></div>
-                            <p class="text-secondary small mt-2"><?= e($row["deskripsi"]) ?></p>
-                            <button class="btn btn-dark btn-sm btn-add" type="button" data-id="<?= e($row["id"]) ?>" data-nama="<?= e($row["nama"]) ?>" data-harga="<?= e($row["harga"]) ?>" data-gambar="<?= e($row["gambar"]) ?>" data-deskripsi="<?= e($row["deskripsi"]) ?>" data-stok="<?= e($row["stok"]) ?>" data-kategori="<?= e($row["kategori"]) ?>"><i class="bi bi-cart-plus"></i> Quick Add</button>
                         </div>
                     </article>
                 </div>
@@ -189,37 +192,18 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
         </div>
     </section>
 
-    <section class="pb-5">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <div class="flash">
-                        <div class="row g-0 align-items-center">
-                            <div class="col-7 p-4">
-                                <small class="fw-bold">Flash Sale</small>
-                                <h2 class="fw-bold">Up To 70% Off</h2>
-                                <div class="d-flex gap-3 countdown text-center">
-                                    <div><span id="cdHari">02</span><small>Days</small></div><span>:</span>
-                                    <div><span id="cdJam">15</span><small>Hours</small></div><span>:</span>
-                                    <div><span id="cdMenit">45</span><small>Mins</small></div><span>:</span>
-                                    <div><span id="cdDetik">30</span><small>Secs</small></div>
-                                </div>
-                                <a href="#best" class="btn btn-light fw-bold mt-3">Shop Sale Now</a>
-                            </div>
-                            <div class="col-5"><img src="img/orange-shoes.jpg" alt="Flash sale shoes"></div>
-                        </div>
-                    </div>
+    <section class="brand-standard">
+        <div class="container position-relative">
+            <span class="brand-watermark">KK</span>
+            <div class="row align-items-center position-relative">
+                <div class="col-lg-7">
+                    <small class="brand-eyebrow">Standar KacamataKita</small>
+                    <h2 class="brand-headline">Detail kecil,<br>kesan yang besar.</h2>
+                    <p class="brand-text">Frame yang tepat bukan sekadar pelengkap gaya. Ia menentukan cara kamu melihat dunia, dan cara dunia melihatmu. Karena itu setiap frame kami kurasi dari bahan, presisi engsel, sampai kenyamanan saat dipakai seharian.</p>
                 </div>
-                <div class="col-lg-6">
-                    <div class="collection">
-                        <img src="img/category-fashion.jpg" alt="New collection">
-                        <div class="inner">
-                            <small class="fw-bold">New Collection</small>
-                            <h2 class="fw-bold">Summer 2025</h2>
-                            <p>Discover the latest trends and fresh styles.</p>
-                            <a href="#categories" class="btn btn-light fw-bold">Shop Collection</a>
-                        </div>
-                    </div>
+                <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+                    <small class="brand-eyebrow">Janji Kami</small>
+                    <p class="brand-promise">Presisi &middot; Nyaman &middot; Berkarakter</p>
                 </div>
             </div>
         </div>
@@ -238,53 +222,26 @@ $laris = $conn->query("SELECT * FROM product WHERE best_seller = 1 ORDER BY terj
 
     <footer class="site-footer" id="contact">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-6 col-md-4 col-lg-2">
-                    <h3>Mencari produk</h3>
-                    <ul>
-                        <li><span class="footer-text">Kacamata</span></li>
-                        <li><span class="footer-text">Kacamata hitam</span></li>
-                        <li><span class="footer-text">Lensa</span></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md-4 col-lg-2">
-                    <h3>Tentang pembelian</h3>
-                    <ul>
-                        <li><span class="footer-text">Garansi konsumen KacamataKita</span></li>
-                        <li><span class="footer-text">Layanan Penggantian Lensa</span></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md-4 col-lg-2">
-                    <h3>Tentang KacamataKita</h3>
-                    <ul>
-                        <li><span class="footer-text">Mencari Toko</span></li>
-                        <li><span class="footer-text">Layanan KacamataKita</span></li>
-                        <li><span class="footer-text">Informasi perusahaan</span></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <h3>Dukungan</h3>
-                    <ul>
-                        <li><span class="footer-text">FAQ</span></li>
-                        <li><span class="footer-text">Lingkungan yang direkomendasikan</span></li>
-                        <li><span class="footer-text">Peta situs</span></li>
-                        <li class="mt-3"><span class="footer-text">Untuk pelanggan baru</span></li>
-                        <li><span class="footer-text">Pendaftaran anggota baru</span></li>
-                    </ul>
-                </div>
-                <div class="col-12 col-md-4 col-lg-3 text-lg-end">
+            <div class="footer-grid">
+                <div>
                     <h3>Hubungi kami</h3>
-                    <p class="footer-phone">1500-809</p>
+                    <p class="footer-contact">
+                        <a class="footer-wa" href="https://wa.me/6285604986134" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i> 0856-0498-6134</a>
+                    </p>
+                    <p class="footer-contact">
+                        <a href="https://instagram.com/kacamatakita._" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i> @kacamatakita._</a>
+                    </p>
+                    <p class="footer-contact">
+                        <a href="tel:+6285604986134" aria-label="Telepon"><i class="bi bi-telephone"></i> 0856-0498-6134</a>
+                    </p>
                 </div>
-            </div>
-            <div class="footer-social">
-                <a class="footer-wa" href="https://wa.me/6285604986134" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <div class="footer-brand">
+                    <p class="footer-logo">Kacamata<span>Kita</span></p>
+                    <p class="footer-tagline">Frame dan sunglasses pilihan untuk gaya dan kenyamanan matamu setiap hari. Temukan model yang paling cocok dengan wajahmu, dari yang klasik sampai yang paling kekinian.</p>
+                    <p class="footer-hours"><i class="bi bi-clock"></i> Senin - Sabtu, 09.00 - 21.00 WIB</p>
+                </div>
             </div>
             <p class="footer-copy">COPYRIGHT (C) KacamataKita. ALL RIGHTS RESERVED.</p>
-            <div class="footer-bottom">
-                <span><span class="footer-text">Kebijakan Privasi</span> &nbsp;|&nbsp; <span class="footer-text">SYARAT DAN KETENTUAN</span></span>
-                <span class="footer-lang"><span class="flag-id"><span></span></span> Indonesia</span>
-            </div>
         </div>
     </footer>
 
