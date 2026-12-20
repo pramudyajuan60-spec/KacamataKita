@@ -1,4 +1,5 @@
 <?php
+// profile.php - Edit profil admin, termasuk foto dan password
 include_once "upload_foto.php";
 
 $pesan = "";

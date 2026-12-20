@@ -1,4 +1,5 @@
 <?php
+// orders.php - Daftar pesanan masuk di panel admin dan ubah statusnya
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["ubah_status"])) {
     $id = (int) $_POST["id"];
     $status = $_POST["status"];
