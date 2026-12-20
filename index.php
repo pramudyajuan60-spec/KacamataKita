@@ -20,7 +20,7 @@ $floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DES
     <link rel="icon" href="img/avatar.jpg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style.css?v=nobadge1">
+    <link rel="stylesheet" href="style.css?v=brand1">
 </head>
 <body>
 
@@ -192,37 +192,18 @@ $floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DES
         </div>
     </section>
 
-    <section class="pb-5">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <div class="flash">
-                        <div class="row g-0 align-items-center">
-                            <div class="col-7 p-4">
-                                <small class="fw-bold">Flash Sale</small>
-                                <h2 class="fw-bold">Up To 70% Off</h2>
-                                <div class="d-flex gap-3 countdown text-center">
-                                    <div><span id="cdHari">02</span><small>Days</small></div><span>:</span>
-                                    <div><span id="cdJam">15</span><small>Hours</small></div><span>:</span>
-                                    <div><span id="cdMenit">45</span><small>Mins</small></div><span>:</span>
-                                    <div><span id="cdDetik">30</span><small>Secs</small></div>
-                                </div>
-                                <a href="#best" class="btn btn-light fw-bold mt-3">Shop Sale Now</a>
-                            </div>
-                            <div class="col-5"><img src="img/guy-laroche-gl243-black.jpg" alt="Flash sale frame"></div>
-                        </div>
-                    </div>
+    <section class="brand-standard">
+        <div class="container position-relative">
+            <span class="brand-watermark">KK</span>
+            <div class="row align-items-center position-relative">
+                <div class="col-lg-7">
+                    <small class="brand-eyebrow">Standar KacamataKita</small>
+                    <h2 class="brand-headline">Detail kecil,<br>kesan yang besar.</h2>
+                    <p class="brand-text">Frame yang tepat bukan sekadar pelengkap gaya. Ia menentukan cara kamu melihat dunia, dan cara dunia melihatmu. Karena itu setiap frame kami kurasi dari bahan, presisi engsel, sampai kenyamanan saat dipakai seharian.</p>
                 </div>
-                <div class="col-lg-6">
-                    <div class="collection">
-                        <img src="img/qina-round-metal-silver.jpg" alt="New frame collection">
-                        <div class="inner">
-                            <small class="fw-bold">New Collection</small>
-                            <h2 class="fw-bold">Frame Collection</h2>
-                            <p>Temukan frame terbaru yang cocok dengan wajahmu.</p>
-                            <a href="#categories" class="btn btn-light fw-bold">Shop Collection</a>
-                        </div>
-                    </div>
+                <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+                    <small class="brand-eyebrow">Janji Kami</small>
+                    <p class="brand-promise">Presisi &middot; Nyaman &middot; Berkarakter</p>
                 </div>
             </div>
         </div>
