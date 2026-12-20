@@ -174,7 +174,6 @@ $floatProduk = $conn->query("SELECT * FROM product ORDER BY terjual DESC, id DES
                     <article class="product-card">
                         <div class="thumb">
                             <img src="img/<?= e($row["gambar"]) ?>" alt="<?= e($row["nama"]) ?>">
-                            <button class="wish-btn" type="button"><i class="bi bi-heart"></i></button>
                         </div>
                         <div class="body">
                             <h3><?= e($row["nama"]) ?></h3>

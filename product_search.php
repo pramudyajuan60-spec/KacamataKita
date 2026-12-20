@@ -90,7 +90,7 @@ while ($row = $hasil->fetch_assoc()) {
     echo "<div class=\"col-6 col-md-4 col-lg-3\">";
     echo "<article class=\"product-card\">";
     echo "<div class=\"thumb\"><img src=\"img/" . e($row["gambar"]) . "\" alt=\"" . e($row["nama"]) . "\">";
-    echo "<button class=\"wish-btn\" type=\"button\"><i class=\"bi bi-heart\"></i></button></div>";
+    echo "</div>";
     echo "<div class=\"body\"><h3>" . e($row["nama"]) . "</h3>";
     echo "<small class=\"text-secondary\">" . e($row["kategori"]) . "</small>";
     echo "<div class=\"d-flex justify-content-between align-items-center mt-1\">";

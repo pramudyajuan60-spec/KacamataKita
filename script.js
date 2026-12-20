@@ -56,10 +56,6 @@ $(document).ready(function () {
     });
 
 
-    $(document).on("click", ".wish-btn", function () {
-        $(this).toggleClass("active");
-        $(this).find("i").attr("class", $(this).hasClass("active") ? "bi bi-heart-fill" : "bi bi-heart");
-    });
 
     function jamDigital() {
         var sekarang = new Date();
