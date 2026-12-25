@@ -1,5 +1,4 @@
 <?php
-// admin.php - Kerangka panel admin, memilih halaman dari parameter ?page=
 session_start();
 include "koneksi.php";
 include "function.php";

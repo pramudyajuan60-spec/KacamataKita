@@ -1,5 +1,4 @@
 <?php
-// checkout.php - Proses checkout, harga dihitung ulang di server lalu pesanan dicatat
 include "koneksi.php";
 header("Content-Type: application/json");
 

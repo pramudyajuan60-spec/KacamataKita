@@ -1,5 +1,4 @@
 <?php
-// upload_foto.php - Helper upload gambar produk dan foto profil
 function uploadFoto($field, $gambarLama = "") {
     if (!isset($_FILES[$field]) || $_FILES[$field]["error"] == UPLOAD_ERR_NO_FILE) {
         return [$gambarLama, ""];

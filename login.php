@@ -1,5 +1,4 @@
 <?php
-// login.php - Form dan proses login admin
 session_start();
 include "koneksi.php";
 
